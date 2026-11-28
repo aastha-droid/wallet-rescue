@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wallet Rescue</title>
+  <meta name="description" content="Wallet Rescue — a friendly daily money tracker with a saving pot, spending jar and money score." />
+  <meta name="theme-color" content="#d9ccff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='8' width='26' height='18' rx='5' fill='%23ffd3b8' stroke='%234a3f5c' stroke-width='2'/%3E%3Crect x='18' y='13' width='11' height='8' rx='3' fill='%23d9ccff' stroke='%234a3f5c' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1 class="logo">Wallet Rescue</h1>
+    <span class="demo-badge" id="demoBadge" hidden>DEMO</span>
+    <button class="cur-chip" id="curChip" type="button" aria-label="Change currency">HKD ▾</button>
+  </header>
+
+  <main id="app">
+    <!-- HOME -->
+    <section class="view" id="view-home" data-view="home">
+      <button class="bubble" id="dailyBubble" type="button" aria-label="Open today's entry">
+        <span class="bubble-text" id="bubbleText">How did you treat money today?</span>
+        <span class="bubble-hint">Tap to log today</span>
+      </button>
+      <div class="mascot" aria-hidden="true">
+        <svg viewBox="0 0 120 90" width="120" height="90">
+          <rect x="10" y="22" width="100" height="60" rx="14" fill="var(--peach)" stroke="var(--ink)" stroke-width="3"/>
+          <rect x="70" y="40" width="44" height="24" rx="8" fill="var(--lavender)" stroke="var(--ink)" stroke-width="3"/>
+          <circle cx="84" cy="52" r="5" fill="var(--ink)"/>
+          <circle cx="38" cy="48" r="4" fill="var(--ink)"/>
+          <circle cx="56" cy="48" r="4" fill="var(--ink)"/>
+          <path d="M40 60 Q47 67 54 60" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div id="homeCards"></div>
+    </section>
+
+    <!-- ENTRIES -->
+    <section class="view" id="view-entries" data-view="entries" hidden>
+      <div class="card">
+        <div class="row-between">
+          <h2>Daily entry</h2>
+          <input type="date" id="entryDate" class="input date-input" aria-label="Entry date" />
+        </div>
+        <p class="muted small" id="entryDayTotal"></p>
+        <div id="leftToday" class="left-today" aria-live="polite"></div>
+        <div class="income-row">
+          <label class="small bold" for="incomeAmount">Income</label>
+          <input class="input" id="incomeAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="Amount" />
+          <input class="input" id="incomeNote" type="text" list="incomeSources" maxlength="40" placeholder="Source (e.g. parents, side hustle)" />
+          <button class="btn btn-mint" id="addIncome" type="button">Add</button>
+        </div>
+        <p class="small income-total" id="incomeTotal"></p>
+        <ul class="chip-list" id="incomeList"></ul>
+        <datalist id="incomeSources">
+          <option value="Parents"></option><option value="Monthly allowance"></option><option value="Side hustle"></option>
+          <option value="Part-time job"></option><option value="Salary"></option><option value="Tutoring"></option>
+          <option value="Selling paintings"></option><option value="Freelance project"></option><option value="Commission"></option>
+          <option value="Scholarship"></option><option value="Pocket money"></option><option value="Gift"></option>
+        </datalist>
+      </div>
+      <div class="slots" id="slots"></div>
+      <div id="monthCards"></div>
+    </section>
+
+    <!-- SAVING -->
+    <section class="view" id="view-saving" data-view="saving" hidden>
+      <div id="savingView"></div>
+    </section>
+
+    <!-- SPENDING -->
+    <section class="view" id="view-spending" data-view="spending" hidden>
+      <div id="spendingView"></div>
+    </section>
+
+    <!-- DEBTS -->
+    <section class="view" id="view-debts" data-view="debts" hidden>
+      <div id="debtsView"></div>
+    </section>
+
+    <footer class="app-footer">
+      <label class="currency-picker small bold">Currency
+        <select class="input" id="currencySelect" aria-label="Currency"></select>
+      </label>
+      <p class="tiny muted footer-note">Changing currency changes the symbol only. Amounts are not converted.</p>
+      <div class="footer-row">
+        <button class="btn btn-ghost small" id="exportBackup" type="button">⬇ Export backup</button>
+        <button class="btn btn-ghost small" id="importBackup" type="button">⬆ Import backup</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden />
+      </div>
+      <div class="footer-row">
+        <button class="btn btn-ghost small" id="clearDemo" type="button">Clear demo data</button>
+        <button class="btn btn-ghost small" id="loadDemo" type="button">Load demo data</button>
+      </div>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <button class="nav-btn active" data-nav="home" type="button"><span class="nav-ico">⌂</span>Home</button>
+    <button class="nav-btn" data-nav="entries" type="button"><span class="nav-ico">✎</span>Entries</button>
+    <button class="nav-btn" data-nav="saving" type="button"><span class="nav-ico">◎</span>Saving</button>
+    <button class="nav-btn" data-nav="spending" type="button"><span class="nav-ico">⚱</span>Spending</button>
+    <button class="nav-btn" data-nav="debts" type="button"><span class="nav-ico">⇄</span>Debts</button>
+  </nav>
+
+  <div class="onboard" id="onboard" hidden role="dialog" aria-modal="true" aria-labelledby="onboardTitle"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
