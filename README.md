@@ -100,6 +100,10 @@ Wallet Rescue is a single-page app with no server. Everything runs in the browse
 
 Nothing is stored twice. Totals, balances, score and tier are recalculated from these lists, so they can't drift out of sync. Every change calls `renderAll()`, which redraws each view from the current state.
 
+## Live demo
+
+Try it here: <https://wallet-rescue-aastha.netlify.app/>
+
 ## How to run
 
 **Option A: open directly.** Double-click `index.html`. It works in any modern browser.
@@ -111,7 +115,7 @@ python -m http.server 5173
 # then open http://localhost:5173
 ```
 
-**Deploy to Netlify:** drag the project folder onto <https://wallet-rescue-aastha.netlify.app/>, or connect the GitHub repo with no build command and publish directory `.` (the project root).
+**Deploy your own copy to Netlify:** drag the project folder onto <https://app.netlify.com/drop>, or connect the GitHub repo with no build command and publish directory `.` (the project root).
 
 The app loads demo data on the first visit. Use **Clear demo data** at the bottom of any page to start fresh.
 
